@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PolyPong Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <header>
+            <h1>POLYPONG</h1>
+            <div id="player-count">Aguardando jogadores...</div>
+        </header>
+        <div id="scoreboard"></div>
+        <section id="powerup-menu" aria-label="Menu de habilidades">
+            <div class="powerup-heading">
+                <span class="powerup-kicker">HABILIDADE ESPECIAL</span>
+                <h2 id="powerup-title">Escolha seu poder</h2>
+            </div>
+            <div id="powerup-options" role="listbox" aria-label="Habilidades disponíveis"></div>
+            <select id="target-select" aria-label="Escolher adversário"></select>
+            <button id="powerup-btn" disabled>ESCOLHER HABILIDADE</button>
+        </section>
+    </div>
+
+    <div id="canvas-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div id="lobby-overlay">
+            <h2 id="lobby-status">Aguardando confirmações</h2>
+            <button id="ready-btn">ESTOU PRONTO!</button>
+        </div>
+    </div>
+
+    <div id="controls-hint">
+        <p class="desktop-hint">Use <strong>[↑] [↓]</strong> ou <strong>[W] [S]</strong> para mover</p>
+        <p class="mobile-hint">Arraste o dedo na tela para mover</p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
